@@ -49,6 +49,8 @@ public class manageUnit {
 	private Label statLabel;
 	private Label modalTitle;
 	private String selectedDocId;
+	private Stage imageViewerStage;
+	private ImageView imageViewerView;
 
 	public manageUnit(Stage stage) {
 		this(stage, UserSession.getUserName());
@@ -398,7 +400,7 @@ public class manageUnit {
 		imageBox.setMinSize(250, 145);
 		imageBox.setMaxSize(250, 145);
 		imageBox.setAlignment(Pos.CENTER);
-		imageBox.setStyle("-fx-background-color: #0E224F; -fx-background-radius: 20; -fx-border-radius: 20;");
+		imageBox.setStyle("-fx-background-color: #0E224F; -fx-background-radius: 20; -fx-border-radius: 20; -fx-cursor: hand;");
 		Rectangle imageBoxClip = new Rectangle(250, 145);
 		imageBoxClip.setArcWidth(40);
 		imageBoxClip.setArcHeight(40);
@@ -409,6 +411,10 @@ public class manageUnit {
 
 		if (!"-".equals(imagePath)) {
 			showPreview(thumb, toImageUri(imagePath));
+			imageBox.setOnMouseClicked(event -> {
+				event.consume();
+				openImageViewer(toImageUri(imagePath));
+			});
 		}
 
 		Label nameLabel = new Label(name);
@@ -550,6 +556,34 @@ public class manageUnit {
 		} catch (Exception ex) {
 			target.setImage(null);
 		}
+	}
+
+	private void openImageViewer(String imageUri) {
+		if (imageViewerStage == null) {
+			imageViewerView = new ImageView();
+			imageViewerView.setPreserveRatio(true);
+			imageViewerView.setFitWidth(960);
+			imageViewerView.setFitHeight(700);
+
+			StackPane container = new StackPane(imageViewerView);
+			container.setStyle("-fx-background-color: rgba(0,0,0,0.88);");
+			container.setOnMouseClicked(event -> {
+				event.consume();
+				imageViewerStage.hide();
+			});
+
+			Scene popupScene = new Scene(container, 1000, 740);
+			imageViewerStage = new Stage();
+			imageViewerStage.initOwner(stage);
+			imageViewerStage.setTitle("Preview Image");
+			imageViewerStage.setScene(popupScene);
+		}
+
+		imageViewerView.setImage(new Image(imageUri, true));
+		if (!imageViewerStage.isShowing()) {
+			imageViewerStage.show();
+		}
+		imageViewerStage.toFront();
 	}
 
 	private String toImageUri(String pathText) {

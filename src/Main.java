@@ -43,9 +43,13 @@ public class Main extends Application {
         primaryStage.setHeight(APP_HEIGHT);
         primaryStage.setMinWidth(APP_WIDTH);
         primaryStage.setMinHeight(APP_HEIGHT);
-        primaryStage.setMaxWidth(APP_WIDTH);
-        primaryStage.setMaxHeight(APP_HEIGHT);
-        primaryStage.setResizable(false);
+        primaryStage.setResizable(true);
+        primaryStage.maximizedProperty().addListener((obs, wasMaximized, isMaximized) -> {
+            if (Boolean.TRUE.equals(isMaximized) && !primaryStage.isFullScreen()) {
+                primaryStage.setFullScreenExitHint("");
+                primaryStage.setFullScreen(true);
+            }
+        });
         primaryStage.setTitle("Self Storage");
         primaryStage.setScene(login.getScene());
         
