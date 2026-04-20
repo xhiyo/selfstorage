@@ -1,0 +1,1 @@
+http://IP_SERVER_KAMU:8080

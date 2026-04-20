@@ -1,0 +1,26 @@
+.button-login {
+    /* Warna Navy Utama */
+    -fx-background-color: linear-gradient(to bottom, rgb(0, 0, 128), rgb(0, 32, 160));
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 50px;
+    
+    /* Membuat sudut melengkung modern */
+    -fx-background-radius: 20px;
+    
+    /* Transisi halus saat di-hover (diatur di Java atau via library) */
+    -fx-cursor: hand;
+}
+
+.button-login:hover {
+    /* Navy yang sedikit lebih terang saat disentuh mouse */
+    -fx-background-color: linear-gradient(to bottom, rgb(0, 0, 170), rgb(0, 32, 160));
+    
+}
+
+.button-login:pressed {
+    /* Efek tombol tertekan ke bawah */
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
